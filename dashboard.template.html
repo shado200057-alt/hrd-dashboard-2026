@@ -4,17 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- This site is hosted on Netlify. -->
-<title>교육실적 대시보드 2026</title>
+<title>교육실적 대시보드</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #f5f6f8; font-family: 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #111827; }
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 36px 40px 30px; }
-  h1 { font-size: 29px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
-  h1 .yr { font-size: 13px; font-weight: 700; color: #4338ca; background: #e8ebfb; border-radius: 12px; padding: 3px 11px; margin-left: 4px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 40px 32px 30px; }
+  /* 공통 헤더 — 채용·2026 교육·연도별 대시보드 동일 */
+  .dash-head{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:20px;}
+  .dash-head h1{font-size:28px; font-weight:800; letter-spacing:-0.5px; line-height:1.25; color:#111827;}
+  .dash-head h1 .yr{display:inline-block; font-size:13px; font-weight:700; color:#1d4ed8; background:#dbe6fb; border-radius:12px; padding:3px 10px; margin-left:10px; vertical-align:5px; letter-spacing:0;}
+  .dash-head .basis{font-size:13px; color:#6b7280; white-space:nowrap; padding-bottom:4px;}
+  @media (max-width:680px){ .dash-head{flex-direction:column; align-items:flex-start; gap:6px;} }
   .card { background: #fff; border-radius: 16px; border: 1px solid #e5e7eb; }
-  .conclusion { margin-top: 20px; border-left: 4px solid #2563eb; font-size: 15px; line-height: 1.6; padding: 13px 20px; }
+  .conclusion { border-left: 4px solid #2563eb; font-size: 15px; line-height: 1.6; padding: 13px 20px; }
   .kh { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 13px; gap: 12px; }
   .kh h2 { font-size: 16px; font-weight: 800; }
   .kh span { font-size: 13.5px; color: #6b7280; }
@@ -99,11 +103,14 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>📊 교육실적 대시보드 <span class="yr">2026</span></h1>
+  <header class="dash-head">
+    <h1>교육실적 대시보드<span class="yr">2026</span></h1>
+    <div class="basis">기준일 {{BASIS_DATE}}</div>
+  </header>
 
   <div class="card conclusion">{{CONCLUSION}}</div>
 
-  <div class="kh"><h2>핵심 지표</h2><span>기준일 {{BASIS_DATE}}</span></div>
+  <div class="kh"><h2>핵심 지표</h2></div>
   <div class="kpis">
     <div class="card kpi"><div class="l">전체 과정 수</div><div class="v">{{KPI_TOTAL}}<small>개</small></div><div class="s">26년 교육현황 DB 기준</div></div>
     <div class="card kpi"><div class="l">완료율</div><div class="v">{{KPI_DONE_RATE}}<small>%</small></div><div class="s">{{KPI_DONE_SUB}}</div></div>
