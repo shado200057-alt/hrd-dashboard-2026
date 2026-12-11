@@ -3,15 +3,22 @@
   "total": 62,
   "done": 51,
   "done_rate": "82.3",
-  "people": "2581",
-  "people_foot": "⏳ 48개 과정만 입력됨 · 입력 중",
+  "people": "2,581",
+  "people_rows": 48,
   "budget_rate": "94.7",
-  "budget_foot": "실적 2511.7만원 / 계획 2651만원 (22/62 입력)",
+  "plan_man": "2,651",
+  "actual_man": "2,511.7",
   "hours": "264",
-  "hours_foot": "⏳ 48개 과정만 입력됨 · 입력 중",
+  "hours_rows": 48,
   "cost_per": "4.5",
-  "cost_unit": "만원",
-  "cost_foot": "예산 실적 ÷ 누적 수강 인원",
+  "conclusion": "62개 중 <b>51개(82%)</b>를 완료했습니다. 다만 완료로 표시된 <b>법정교육 3건</b>은 수강 인원·교육 시간이 비어 있어 실적 합계가 실제보다 적게 잡힙니다.",
+  "status_html": "<li><i style=\"background:#2f6fe8\"></i>완료<span class=\"n\">51건<small>(82%)</small></span></li><li><i style=\"background:#16a34a\"></i>진행<span class=\"n\">0건<small>(0%)</small></span></li><li><i style=\"background:#d6dae1\"></i>미실시<span class=\"n\">8건<small>(13%)</small></span></li><li><i style=\"background:#f2b01e\"></i>예정<span class=\"n\">3건<small>(5%)</small></span></li>",
+  "status_data": [
+    51,
+    0,
+    8,
+    3
+  ],
   "month_data": [
     {
       "m": "1월",
@@ -74,96 +81,10 @@
       "done": 0
     }
   ],
-  "status_data": [
-    {
-      "name": "완료",
-      "count": 51,
-      "color": "#2F6FED"
-    },
-    {
-      "name": "진행",
-      "count": 0,
-      "color": "#16A34A"
-    },
-    {
-      "name": "미실시",
-      "count": 8,
-      "color": "#D8DCE3"
-    },
-    {
-      "name": "예정",
-      "count": 3,
-      "color": "#F3B21B"
-    }
-  ],
-  "area_data": [
-    {
-      "name": "계층교육",
-      "color": "var(--c-layer)",
-      "total": 6,
-      "done": 5,
-      "ongoing": 0,
-      "planned": 0,
-      "notyet": 1,
-      "rate": 83,
-      "mandTotal": 6,
-      "mandFilled": 5,
-      "mandPct": 83.3
-    },
-    {
-      "name": "AI교육",
-      "color": "var(--c-ai)",
-      "total": 14,
-      "done": 14,
-      "ongoing": 0,
-      "planned": 0,
-      "notyet": 0,
-      "rate": 100,
-      "mandTotal": 0,
-      "mandFilled": 0,
-      "mandPct": null
-    },
-    {
-      "name": "기술교육",
-      "color": "var(--c-tech)",
-      "total": 18,
-      "done": 12,
-      "ongoing": 0,
-      "planned": 3,
-      "notyet": 3,
-      "rate": 67,
-      "mandTotal": 0,
-      "mandFilled": 0,
-      "mandPct": null
-    },
-    {
-      "name": "직무교육",
-      "color": "var(--c-job)",
-      "total": 14,
-      "done": 10,
-      "ongoing": 0,
-      "planned": 0,
-      "notyet": 4,
-      "rate": 71,
-      "mandTotal": 1,
-      "mandFilled": 1,
-      "mandPct": 100.0
-    },
-    {
-      "name": "법정교육",
-      "color": "var(--c-law)",
-      "total": 10,
-      "done": 10,
-      "ongoing": 0,
-      "planned": 0,
-      "notyet": 0,
-      "rate": 100,
-      "mandTotal": 10,
-      "mandFilled": 10,
-      "mandPct": 100.0
-    }
-  ],
-  "sat_rows": "<tr><td>리더강의제 W12_김용석</td><td>기술교육</td><td class=\"num\">4.9 / 5.0</td></tr><tr><td>리더강의제 W8_이원용</td><td>기술교육</td><td class=\"num\">4.9 / 5.0</td></tr><tr><td>리더강의제 W7_유충곤</td><td>기술교육</td><td class=\"num\">4.9 / 5.0</td></tr><tr><td>Super Followership Ⅱ</td><td>계층교육</td><td class=\"num\">4.9 / 5.0</td></tr><tr><td>리더강의제 W2_임형묵</td><td>직무교육</td><td class=\"num\">4.8 / 5.0</td></tr><tr><td>리더강의제 W13_이성훈</td><td>기술교육</td><td class=\"num\">4.8 / 5.0</td></tr><tr><td>요소 및 자동화 (기술교육)</td><td>기술교육</td><td class=\"num\">4.8 / 5.0</td></tr><tr><td>리더강의제 W14_정규철</td><td>직무교육</td><td class=\"num\">4.7 / 5.0</td></tr><tr><td>리더강의제 W10_최정환</td><td>기술교육</td><td class=\"num\">4.7 / 5.0</td></tr><tr><td>(바이브코딩 기반) AI 서비스 개발 실무</td><td>AI교육</td><td class=\"num\">4.7 / 5.0</td></tr><tr><td>HUB Leadership</td><td>계층교육</td><td class=\"num\">4.7 / 5.0</td></tr><tr><td>승격자교육</td><td>계층교육</td><td class=\"num\">4.7 / 5.0</td></tr><tr><td>원데이 실습 2 (AI 특화 기초)</td><td>AI교육</td><td class=\"num\">4.6 / 5.0</td></tr><tr><td>핸즈온 멘토링 1 (AI 특화 심화)</td><td>AI교육</td><td class=\"num\">4.6 / 5.0</td></tr><tr><td>핸즈온 멘토링 3 (AI 특화 심화)</td><td>AI교육</td><td class=\"num\">4.6 / 5.0</td></tr><tr><td>원데이 실습 1 (AI 특화 기초)</td><td>AI교육</td><td class=\"num\">4.6 / 5.0</td></tr><tr><td>핸즈온 멘토링 2 (AI 특화 심화)</td><td>AI교육</td><td class=\"num\">4.6 / 5.0</td></tr><tr><td>Leader's Insight_1. 조직관리</td><td>계층교육</td><td class=\"num\">4.6 / 5.0</td></tr><tr><td>리더강의제 W9_이용해</td><td>기술교육</td><td class=\"num\">4.4 / 5.0</td></tr><tr><td>(Python.BI로 완성하는) 데이터 분석 및 보고 자동화</td><td>AI교육</td><td class=\"num\">4.4 / 5.0</td></tr><tr><td>리더강의제 W15_이주일</td><td>기술교육</td><td class=\"num\">4.3 / 5.0</td></tr><tr><td>리더강의제 W6_민정욱</td><td>직무교육</td><td class=\"num\">4.3 / 5.0</td></tr><tr><td>반도체패키징 특강 1차_좌성훈</td><td>기술교육</td><td class=\"num\">4.3 / 5.0</td></tr><tr><td>AI 실무 활용 2 (AI 공통기초)</td><td>AI교육</td><td class=\"num\">4.3 / 5.0</td></tr><tr><td>프롬프트 설계 2 (AI 공통기초)</td><td>AI교육</td><td class=\"num\">4.3 / 5.0</td></tr><tr><td>(Claude 기반) AI 에이전트 업무자동화</td><td>AI교육</td><td class=\"num\">4.3 / 5.0</td></tr><tr><td>AI 실무 활용 1 (AI 공통기초)</td><td>AI교육</td><td class=\"num\">4.3 / 5.0</td></tr><tr><td>프롬프트 설계 1 (AI 공통기초)</td><td>AI교육</td><td class=\"num\">4.3 / 5.0</td></tr><tr><td>리더강의제 W11_김용희</td><td>직무교육</td><td class=\"num\">4.2 / 5.0</td></tr><tr><td>AI 기반 Excel 활용 심화</td><td>AI교육</td><td class=\"num\">4.2 / 5.0</td></tr><tr><td>리더강의제 W5_김태형</td><td>직무교육</td><td class=\"num\">4.1 / 5.0</td></tr><tr><td>리더강의제 W3_김현주</td><td>직무교육</td><td class=\"num\">4.1 / 5.0</td></tr><tr><td>리더강의제 W1_조성준</td><td>직무교육</td><td class=\"num\">4.1 / 5.0</td></tr><tr><td>리더강의제 W4_고광수</td><td>직무교육</td><td class=\"num\">4 / 5.0</td></tr><tr><td>파이썬 기본 (AI 공통 기초)</td><td>AI교육</td><td class=\"num\">4 / 5.0</td></tr><tr><td>FMEA 기본_Pin Point(1Q)</td><td>직무교육</td><td class=\"num\">3.9 / 5.0</td></tr><tr><td>반도체패키징 특강 1차_이혁</td><td>기술교육</td><td class=\"num\">3.5 / 5.0</td></tr><tr><td>Leader's Insight_2. 기업경영분석</td><td>계층교육</td><td class=\"num\">2.7 / 5.0</td></tr>",
-  "sat_note": "✅ <b>완료 51개 과정 중 38개 만족도 입력됨.</b> 나머지 13개 과정은 설문 응답 연결 또는 만족도 직접 입력이 필요합니다.",
-  "trend_note": "2026년 예산 실적은 현재 <b>2511.7만원(계획 대비 94.7%, 22개 과정 입력 기준)</b>, 총 교육시간은 <b>264h(48개 과정 입력 기준)</b>이며, 나머지 과정이 입력될수록 자동으로 갱신됩니다."
+  "area_rows": "<tr><td class=\"nm\"><i style=\"background:#2f6fe8\"></i>계층교육</td><td class=\"b\">6</td><td>5</td><td>0</td><td>0</td><td>1</td><td><span class=\"bar\"><span style=\"width:83%;background:#2f6fe8\"></span></span><span class=\"pct\">83%</span></td><td class=\"sep\"><span class=\"red\">83.3%</span> <span class=\"gr\">(5/6)</span></td></tr><tr><td class=\"nm\"><i style=\"background:#16a34a\"></i>AI교육</td><td class=\"b\">14</td><td>14</td><td>0</td><td>0</td><td>0</td><td><span class=\"bar\"><span style=\"width:100%;background:#16a34a\"></span></span><span class=\"pct\">100%</span></td><td class=\"sep\"><span class=\"gr\">해당없음</span></td></tr><tr><td class=\"nm\"><i style=\"background:#f97316\"></i>기술교육</td><td class=\"b\">18</td><td>12</td><td>0</td><td>3</td><td>3</td><td><span class=\"bar\"><span style=\"width:67%;background:#f97316\"></span></span><span class=\"pct\">67%</span></td><td class=\"sep\"><span class=\"gr\">해당없음</span></td></tr><tr><td class=\"nm\"><i style=\"background:#eab308\"></i>직무교육</td><td class=\"b\">14</td><td>10</td><td>0</td><td>0</td><td>4</td><td><span class=\"bar\"><span style=\"width:71%;background:#eab308\"></span></span><span class=\"pct\">71%</span></td><td class=\"sep\"><span class=\"red\">100%</span> <span class=\"gr\">(1/1)</span></td></tr><tr><td class=\"nm\"><i style=\"background:#dc2626\"></i>법정교육</td><td class=\"b\">10</td><td>10</td><td>0</td><td>0</td><td>0</td><td><span class=\"bar\"><span style=\"width:100%;background:#dc2626\"></span></span><span class=\"pct\">100%</span></td><td class=\"sep\"><span class=\"red\">100%</span> <span class=\"gr\">(10/10)</span></td></tr>",
+  "sat_avg": 4.4,
+  "sat_rows": "<div class=\"gh\" style=\"color:#059669; padding-top:14px\">상위 과정</div><div class=\"c\">Super Followership Ⅱ</div><div class=\"c k\">계층교육</div><div class=\"c n\">4.9</div><div class=\"c\">리더강의제 W12_김용석</div><div class=\"c k\">기술교육</div><div class=\"c n\">4.9</div><div class=\"c\">리더강의제 W7_유충곤</div><div class=\"c k\">기술교육</div><div class=\"c n\">4.9</div><div class=\"c last\">리더강의제 W8_이원용</div><div class=\"c k last\">기술교육</div><div class=\"c n last\">4.9</div><div class=\"gh lo\" style=\"color:#e11d48\">하위 과정</div><div class=\"c\">Leader's Insight_2. 기업경영분석</div><div class=\"c k\">계층교육</div><div class=\"c n\">2.7</div><div class=\"c\">반도체패키징 특강 1차_이혁</div><div class=\"c k\">기술교육</div><div class=\"c n\">3.5</div><div class=\"c last\">FMEA 기본_Pin Point(1Q)</div><div class=\"c k last\">직무교육</div><div class=\"c n last\">3.9</div>",
+  "sat_sub": "완료 51건 중 응답 38건",
+  "check_rows": "<div class=\"c\">법정의무교육 (1)</div><div class=\"c st\">완료 · 11/11</div><div class=\"c bd\"><span class=\"tag t-red\">수강·시간 미입력</span></div><div class=\"c\">법정의무교육 (2)</div><div class=\"c st\">완료 · 11/18</div><div class=\"c bd\"><span class=\"tag t-red\">수강·시간 미입력</span></div><div class=\"c\">RBA (보안·윤리경영)</div><div class=\"c st\">완료 · 11/26</div><div class=\"c bd\"><span class=\"tag t-red\">수강·시간 미입력</span></div><div class=\"c\">입사자교육_비엔지니어</div><div class=\"c st\">예정 · 12/02</div><div class=\"c bd\"><span class=\"tag t-blu\">예정</span></div><div class=\"c\">입사자교육_Sputter H/W</div><div class=\"c st\">예정 · 12/09</div><div class=\"c bd\"><span class=\"tag t-blu\">예정</span></div><div class=\"c last\">입사자교육_크라이오펌프</div><div class=\"c st last\">예정 · 12/10</div><div class=\"c bd last\"><span class=\"tag t-blu\">예정</span></div>",
+  "check_sub": "실적 미입력 3건 · 12월 예정 3건"
 }

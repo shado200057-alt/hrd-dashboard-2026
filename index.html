@@ -2,337 +2,184 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=1b994054-9c10-4467-8b41-92dec046f18f
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- This site is hosted on Netlify. -->
 <title>교육실적 대시보드 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap');
-
-  :root{
-    --navy:#1A2333;
-    --text:#2B3648;
-    --sub:#6B7688;
-    --line:#E7EAEF;
-    --bg:#F5F6F8;
-    --card:#FFFFFF;
-
-    --c-layer:#2F6FED;   /* 계층교육 */
-    --c-ai:#16A34A;      /* AI교육 */
-    --c-tech:#F97316;    /* 기술교육 */
-    --c-job:#EAB308;     /* 직무교육 */
-    --c-law:#DC2626;     /* 법정교육 */
-
-    --c-done:#2F6FED;
-    --c-ongoing:#16A34A;
-    --c-notyet:#D8DCE3;
-    --c-undecided:#F3B21B;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f5f6f8; font-family: 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #111827; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 36px 40px 30px; }
+  h1 { font-size: 29px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
+  h1 .yr { font-size: 13px; font-weight: 700; color: #4338ca; background: #e8ebfb; border-radius: 12px; padding: 3px 11px; margin-left: 4px; }
+  .card { background: #fff; border-radius: 16px; border: 1px solid #e5e7eb; }
+  .conclusion { margin-top: 20px; border-left: 4px solid #2563eb; font-size: 15px; line-height: 1.6; padding: 13px 20px; }
+  .kh { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 13px; gap: 12px; }
+  .kh h2 { font-size: 16px; font-weight: 800; }
+  .kh span { font-size: 13.5px; color: #6b7280; }
+  .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; }
+  .kpi { padding: 18px 16px 18px; }
+  .kpi.hl { background: #fffbeb; border-color: #fde68a; }
+  .kpi .l { font-size: 14px; font-weight: 700; color: #374151; }
+  .kpi .v { font-size: 28px; font-weight: 800; margin-top: 12px; line-height: 1.15; white-space: nowrap; }
+  .kpi .v small { font-size: 15px; font-weight: 600; color: #4b5563; margin-left: 3px; }
+  .kpi .v.sm { font-size: 17px; color: #b45309; margin-top: 16px; }
+  .kpi .v.sm small { color: #b45309; font-weight: 700; margin-left: 1px; }
+  .kpi .s { font-size: 13px; color: #6b7280; margin-top: 12px; line-height: 1.6; height: 42px; }
+  .kpi .v.sm + .s { margin-top: 16px; }
+  .row { display: grid; gap: 22px; margin-top: 28px; }
+  .r1 { grid-template-columns: 479px 1fr; }
+  .r3 { grid-template-columns: 655px 1fr; gap: 20px; margin-top: 22px; }
+  .sec { padding: 26px 24px 24px; }
+  .sec h3 { font-size: 17px; font-weight: 800; }
+  .sec .sub { font-size: 13.5px; color: #6b7280; margin-top: 5px; }
+  .donut { display: flex; align-items: center; margin-top: 20px; }
+  .donut .c { position: relative; width: 200px; height: 200px; margin-left: 12px; flex: 0 0 200px; }
+  .donut .c b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 800; }
+  .donut ul { list-style: none; margin-left: 38px; flex: 1; max-width: 360px; }
+  .donut li { display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #374151; height: 35px; }
+  .donut li i { width: 9px; height: 9px; border-radius: 50%; margin-right: 9px; }
+  .donut li .n { margin-left: auto; color: #111827; }
+  .donut li .n small { font-size: 14px; font-weight: 400; color: #6b7280; margin-left: 2px; }
+  .lg { display: flex; justify-content: center; gap: 18px; font-size: 13.5px; font-weight: 600; color: #374151; border-top: 1px solid #e5e7eb; padding-top: 14px; margin-top: 4px; }
+  .lg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  table.dom { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 14.5px; }
+  table.dom th { font-size: 13px; font-weight: 600; color: #4b5563; text-align: left; padding: 6px 10px 13px; border-bottom: 1px solid #e5e7eb; }
+  table.dom td { white-space: nowrap; padding: 12px 10px; border-bottom: 1px solid #eef0f3; color: #374151; }
+  table.dom tr:last-child td { border-bottom: 0; }
+  table.dom td.nm { font-weight: 700; color: #111827; }
+  table.dom td.nm i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 9px; vertical-align: 1px; }
+  table.dom td.b { font-weight: 700; color: #111827; }
+  table.dom .sep { border-left: 1px solid #e5e7eb; padding-left: 28px; }
+  .bar { display: inline-block; width: 150px; height: 7px; background: #eceef2; border-radius: 4px; vertical-align: 2px; margin-right: 10px; position: relative; overflow: hidden; }
+  .bar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+  .pct { font-weight: 700; color: #111827; }
+  .red { color: #dc2626; font-weight: 700; }
+  .gr { color: #6b7280; font-size: 13.5px; }
+  .avg { display: flex; align-items: baseline; margin-top: 18px; }
+  .avg b { font-size: 44px; font-weight: 800; line-height: 1; }
+  .avg .o { font-size: 18px; font-weight: 700; color: #6b7280; margin-left: 10px; }
+  .avg .t { font-size: 13.5px; color: #6b7280; margin-left: 14px; }
+  .sat { display: grid; grid-template-columns: 1fr 130px 70px; margin-top: 18px; }
+  .sat .gh { grid-column: 1 / -1; font-size: 12.5px; font-weight: 800; padding: 0 0 6px; }
+  .sat .gh.lo { margin-top: 22px; }
+  .sat .hd { font-size: 12.5px; font-weight: 600; color: #9ca3af; padding: 0 10px 8px; border-bottom: 1px solid #e5e7eb; }
+  .sat .c { font-size: 15px; padding: 13px 10px; border-bottom: 1px solid #eef0f3; }
+  .sat .c.k { font-size: 14px; color: #6b7280; }
+  .sat .c.n { font-weight: 800; text-align: right; padding-right: 14px; }
+  .sat .hd.n { text-align: right; padding-right: 14px; }
+  .sat .last { border-bottom: 0; }
+  .chk { display: grid; grid-template-columns: 1fr 112px 128px; margin-top: 18px; }
+  .chk .hd { font-size: 12.5px; font-weight: 600; color: #9ca3af; padding: 0 10px 8px; border-bottom: 1px solid #e5e7eb; }
+  .chk .c { font-size: 15px; padding: 14px 10px; border-bottom: 1px solid #eef0f3; display: flex; align-items: center; }
+  .chk .c.st { font-size: 14px; color: #6b7280; font-variant-numeric: tabular-nums; }
+  .chk .c.bd { justify-content: flex-end; }
+  .chk .hd.bd { text-align: right; }
+  .chk .last { border-bottom: 0; }
+  .tag { display: inline-block; width: 112px; text-align: center; font-size: 12px; font-weight: 800; border-radius: 10px; padding: 3px 0; }
+  .t-red { background: #fde2e7; color: #d11a3a; }
+  .t-blu { background: #dbe6fb; color: #1d4ed8; }
+  .foot { text-align: center; font-size: 13px; color: #6b7280; margin-top: 52px; padding-bottom: 20px; }
+  @media (max-width: 1100px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .r1, .r3 { grid-template-columns: 1fr; }
+    .donut .c { margin-left: 0; }
   }
-
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{
-    font-family:'Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    line-height:1.5;
-    padding:32px 24px 80px;
-  }
-  .wrap{max-width:1180px; margin:0 auto;}
-
-  /* header */
-  .header{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:16px; flex-wrap:wrap; gap:12px;}
-  .header h1{font-size:27px; font-weight:800; color:var(--navy); letter-spacing:-0.3px;}
-  .badge{display:inline-block; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:700; background:#EEF2FF; color:#4338CA; margin-left:8px;}
-  .core-row{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;}
-  .core-title{font-size:15px; font-weight:700; color:var(--navy);}
-  .updated{font-size:13px; color:var(--sub); text-align:right;}
-
-  /* KPI */
-  .kpi-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-bottom:28px;}
-  .kpi{background:var(--card); border-radius:14px; padding:18px 16px; border:1px solid var(--line);}
-  .kpi .label{font-size:13px; color:var(--sub); font-weight:600; margin-bottom:8px;}
-  .kpi .value{font-size:26px; font-weight:800; color:var(--navy); letter-spacing:-0.3px;}
-  .kpi .value .unit{font-size:14px; font-weight:600; color:var(--sub); margin-left:2px;}
-  .kpi .foot{font-size:12px; color:var(--sub); margin-top:6px;}
-  .kpi.pending{background:#FFFBEB; border-color:#FDE68A;}
-  .kpi.pending .value{color:#B45309; font-size:16px;}
-  .kpi.pending .value::before{content:"⏳ ";}
-
-  /* section card */
-  .section{background:var(--card); border-radius:16px; border:1px solid var(--line); padding:24px; margin-bottom:20px;}
-  .section-title{font-size:16px; font-weight:700; color:var(--navy); margin-bottom:4px;}
-  .section-sub{font-size:13px; color:var(--sub); margin-bottom:20px;}
-  .row-2{display:grid; grid-template-columns:1.3fr 1fr; gap:20px;}
-  .row-2.metrics-row{grid-template-columns:0.85fr 1.15fr;}
-
-  /* bar chart - monthly */
-  .bars{display:flex; align-items:flex-end; gap:12px; height:190px; padding-top:24px;}
-  .bar-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; position:relative;}
-  .bar-stack{width:100%; max-width:38px; display:flex; flex-direction:column; justify-content:flex-end; height:100%; border-radius:4px 4px 0 0; overflow:hidden; background:var(--c-notyet);}
-  .bar-seg{width:100%;}
-  .bar-val{font-size:12px; font-weight:700; color:var(--navy); margin-bottom:4px;}
-  .bar-month{font-size:12px; color:var(--sub); margin-top:8px; font-weight:600;}
-
-  /* legend */
-  .legend{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:18px; padding-top:14px; border-top:1px solid var(--line);}
-  .legend-item{display:flex; align-items:center; gap:6px; font-size:13px; color:var(--sub); font-weight:600;}
-  .dot{width:9px; height:9px; border-radius:50%; display:inline-block;}
-
-  /* status donut chart */
-  .donut-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding-left:14px;}
-  .donut-wrap{position:relative; width:196px; height:196px; flex-shrink:0;}
-  .donut{width:100%; height:100%; border-radius:50%;}
-  .donut-hole{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:60%; height:60%; background:var(--card); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 1px var(--line);}
-  .donut-hole .num{font-size:34px; font-weight:800; color:var(--navy); line-height:1;}
-  .status-list{display:flex; flex-direction:column; gap:14px; flex:1; min-width:150px; margin-left:26px;}
-  .status-row{display:flex; align-items:center; justify-content:space-between; font-size:14px;}
-  .status-row .left{display:flex; align-items:center; gap:8px; color:var(--text); font-weight:600;}
-  .status-row .right{font-weight:700; color:var(--navy);}
-  .status-row .right span{font-weight:500; color:var(--sub); font-size:13px;}
-
-  /* area table */
-  table{width:100%; border-collapse:collapse; font-size:14px;}
-  th{text-align:left; font-size:12px; color:var(--sub); font-weight:700; padding:0 10px 10px; border-bottom:1px solid var(--line);}
-  td{padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:middle;}
-  tr:last-child td{border-bottom:none;}
-  .area-name{display:flex; align-items:center; gap:8px; font-weight:700; color:var(--navy);}
-  .rate-track{background:#EEF0F3; border-radius:6px; height:8px; width:100%; overflow:hidden;}
-  .rate-fill{height:100%; border-radius:6px;}
-  .num{font-weight:700; color:var(--navy);}
-  .muted{color:var(--sub); font-size:13px;}
-
-  /* pending note */
-  .pending-box{background:#FFFBEB; border:1px dashed #FBBF24; border-radius:12px; padding:16px 18px; font-size:13.5px; color:#92400E; line-height:1.6;}
-  .pending-box b{color:#78350F;}
-
-  /* 필수교육 참석율 divider column (added to 영역별 실적 table) */
-  .divider-col{border-left:1px solid var(--line); padding-left:28px !important;}
-  .mand-cell{border-left:1px solid var(--line); padding-left:28px !important;}
-  .mand-pct{font-weight:700; color:var(--c-law);}
-  .mand-empty{color:var(--sub); font-weight:500; font-size:12.5px;}
-
-  .footer{text-align:center; font-size:12px; color:var(--sub); margin-top:24px;}
-
-  @media (max-width: 900px){
-    .kpi-grid{grid-template-columns:repeat(3,1fr);}
-    .row-2, .row-2.metrics-row{grid-template-columns:1fr;}
-  }
-  @media (max-width: 560px){
-    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+  @media (max-width: 680px) {
+    .wrap { padding: 24px 16px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .donut { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .donut ul { margin-left: 0; width: 100%; }
+    .chk { grid-template-columns: 1fr 100px; }
+    .chk .c.bd, .chk .hd.bd { display: none; }
+    .sat { grid-template-columns: 1fr 90px 60px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <h1>📊 교육실적 대시보드 <span class="yr">2026</span></h1>
 
-  <div class="header">
-    <div>
-      <h1>📊 교육실적 대시보드<span class="badge">2026</span></h1>
-    </div>
+  <div class="card conclusion">62개 중 <b>51개(82%)</b>를 완료했습니다. 다만 완료로 표시된 <b>법정교육 3건</b>은 수강 인원·교육 시간이 비어 있어 실적 합계가 실제보다 적게 잡힙니다.</div>
+
+  <div class="kh"><h2>핵심 지표</h2><span>기준일 2026-12-11</span></div>
+  <div class="kpis">
+    <div class="card kpi"><div class="l">전체 과정 수</div><div class="v">62<small>개</small></div><div class="s">26년 교육현황 DB 기준</div></div>
+    <div class="card kpi"><div class="l">완료율</div><div class="v">82.3<small>%</small></div><div class="s">완료 51 / 전체 62</div></div>
+    <div class="card kpi"><div class="l">누적 수강 인원</div><div class="v">2,581<small>명</small></div><div class="s">48개 과정 기준</div></div>
+    <div class="card kpi"><div class="l">예산 집행률</div><div class="v">94.7<small>%</small></div><div class="s">실적 2,511.7만원<br>계획 2,651만원</div></div>
+    <div class="card kpi"><div class="l">누적 교육시간</div><div class="v">264<small>h</small></div><div class="s">48개 과정 기준</div></div>
+    <div class="card kpi hl"><div class="l">1인당 평균 교육비</div><div class="v sm">⏳ 4.5<small>만원</small></div><div class="s">예산 실적 ÷ 누적 수강 인원</div></div>
   </div>
 
-  <div class="core-row">
-    <div class="core-title">핵심 지표</div>
-    <div class="updated">기준일 2026-12-11</div>
-  </div>
-
-  <!-- KPI -->
-  <div class="kpi-grid">
-    <div class="kpi">
-      <div class="label">전체 과정 수</div>
-      <div class="value">62<span class="unit">개</span></div>
-      <div class="foot">2026년 연간교육현황 DB 기준</div>
-    </div>
-    <div class="kpi">
-      <div class="label">완료율</div>
-      <div class="value">82.3<span class="unit">%</span></div>
-      <div class="foot">완료 51 / 전체 62</div>
-    </div>
-    <div class="kpi">
-      <div class="label">누적 수강 인원</div>
-      <div class="value">2581<span class="unit">명</span></div>
-      <div class="foot">⏳ 48개 과정만 입력됨 · 입력 중</div>
-    </div>
-    <div class="kpi">
-      <div class="label">예산 집행률</div>
-      <div class="value">94.7<span class="unit">%</span></div>
-      <div class="foot">실적 2511.7만원 / 계획 2651만원 (22/62 입력)</div>
-    </div>
-    <div class="kpi">
-      <div class="label">누적 교육시간</div>
-      <div class="value">264<span class="unit">h</span></div>
-      <div class="foot">⏳ 48개 과정만 입력됨 · 입력 중</div>
-    </div>
-    <div class="kpi pending">
-      <div class="label">1인당 평균 교육비</div>
-      <div class="value">4.5<span class="unit">만원</span></div>
-      <div class="foot">예산 실적 ÷ 누적 수강 인원</div>
-    </div>
-  </div>
-
-  <!-- 진행상태 + 월별 현황 -->
-  <div class="row-2 metrics-row">
-    <div class="section">
-      <div class="section-title">진행 상태별 분포</div>
-      <div class="section-sub">전체 62개 과정</div>
-      <div class="donut-row">
-        <div class="donut-wrap">
-          <div class="donut" id="statusDonut"></div>
-          <div class="donut-hole"><div class="num" id="donutTotal">52</div></div>
-        </div>
-        <div class="status-list" id="statusList"></div>
+  <div class="row r1">
+    <div class="card sec">
+      <h3>진행 상태별 분포</h3><p class="sub">전체 62개 과정</p>
+      <div class="donut">
+        <div class="c"><canvas id="dn" width="200" height="200"></canvas><b>62</b></div>
+        <ul>
+          <li><i style="background:#2f6fe8"></i>완료<span class="n">51건<small>(82%)</small></span></li><li><i style="background:#16a34a"></i>진행<span class="n">0건<small>(0%)</small></span></li><li><i style="background:#d6dae1"></i>미실시<span class="n">8건<small>(13%)</small></span></li><li><i style="background:#f2b01e"></i>예정<span class="n">3건<small>(5%)</small></span></li>
+        </ul>
       </div>
     </div>
-
-    <div class="section">
-      <div class="section-title">월별 과정 현황</div>
-      <div class="section-sub">시작일 기준 · 완료 / 진행·예정 과정 수</div>
-      <div class="bars" id="monthBars"></div>
-      <div class="legend">
-        <div class="legend-item"><span class="dot" style="background:var(--c-done)"></span>완료</div>
-        <div class="legend-item"><span class="dot" style="background:var(--c-notyet)"></span>진행·예정</div>
-      </div>
+    <div class="card sec">
+      <h3>월별 과정 현황</h3><p class="sub">시작일 기준 · 완료 / 진행·예정 과정 수</p>
+      <div style="height:196px; margin-top:12px"><canvas id="mo"></canvas></div>
+      <div class="lg"><span><i style="background:#2f6fe8"></i>완료</span><span><i style="background:#d6dae1"></i>진행·예정</span></div>
     </div>
   </div>
 
-  <!-- 영역별 실적 -->
-  <div class="section">
-    <div class="section-title">교육 영역별 실적</div>
-    <div class="section-sub">계층 · AI · 기술 · 직무 · 법정 영역별 진행 현황</div>
-    <table>
-      <thead>
-        <tr><th style="width:15%">교육 영역</th><th style="width:9%">과정 수</th><th style="width:9%">완료</th><th style="width:9%">진행</th><th style="width:9%">예정</th><th style="width:9%">미실시</th><th style="width:20%; padding-right:20px;">과정 완료율</th><th class="divider-col" style="width:18%">필수대상 참석율</th></tr>
-      </thead>
-      <tbody id="areaTable"></tbody>
+  <div class="card sec" style="margin-top:22px; padding-bottom:12px">
+    <h3>교육 영역별 실적</h3><p class="sub">계층 · AI · 기술 · 직무 · 법정 영역별 진행 현황</p>
+    <table class="dom">
+      <colgroup><col style="width:17%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:18%"><col></colgroup>
+      <tr><th>교육 영역</th><th>과정 수</th><th>완료</th><th>진행</th><th>예정</th><th>미실시</th><th>과정 완료율</th><th class="sep">필수대상 참석율</th></tr>
+      <tr><td class="nm"><i style="background:#2f6fe8"></i>계층교육</td><td class="b">6</td><td>5</td><td>0</td><td>0</td><td>1</td><td><span class="bar"><span style="width:83%;background:#2f6fe8"></span></span><span class="pct">83%</span></td><td class="sep"><span class="red">83.3%</span> <span class="gr">(5/6)</span></td></tr><tr><td class="nm"><i style="background:#16a34a"></i>AI교육</td><td class="b">14</td><td>14</td><td>0</td><td>0</td><td>0</td><td><span class="bar"><span style="width:100%;background:#16a34a"></span></span><span class="pct">100%</span></td><td class="sep"><span class="gr">해당없음</span></td></tr><tr><td class="nm"><i style="background:#f97316"></i>기술교육</td><td class="b">18</td><td>12</td><td>0</td><td>3</td><td>3</td><td><span class="bar"><span style="width:67%;background:#f97316"></span></span><span class="pct">67%</span></td><td class="sep"><span class="gr">해당없음</span></td></tr><tr><td class="nm"><i style="background:#eab308"></i>직무교육</td><td class="b">14</td><td>10</td><td>0</td><td>0</td><td>4</td><td><span class="bar"><span style="width:71%;background:#eab308"></span></span><span class="pct">71%</span></td><td class="sep"><span class="red">100%</span> <span class="gr">(1/1)</span></td></tr><tr><td class="nm"><i style="background:#dc2626"></i>법정교육</td><td class="b">10</td><td>10</td><td>0</td><td>0</td><td>0</td><td><span class="bar"><span style="width:100%;background:#dc2626"></span></span><span class="pct">100%</span></td><td class="sep"><span class="red">100%</span> <span class="gr">(10/10)</span></td></tr>
     </table>
   </div>
 
-  <!-- 만족도 / 연도별 추이 -->
-  <div class="row-2">
-    <div class="section">
-      <div class="section-title">과정별 만족도</div>
-      <div class="section-sub">완료 과정 중 만족도 입력분</div>
-      <table>
-        <thead><tr><th>과정명</th><th>영역</th><th>만족도</th></tr></thead>
-        <tbody>
-          <tr><td>리더강의제 W12_김용석</td><td>기술교육</td><td class="num">4.9 / 5.0</td></tr><tr><td>리더강의제 W8_이원용</td><td>기술교육</td><td class="num">4.9 / 5.0</td></tr><tr><td>리더강의제 W7_유충곤</td><td>기술교육</td><td class="num">4.9 / 5.0</td></tr><tr><td>Super Followership Ⅱ</td><td>계층교육</td><td class="num">4.9 / 5.0</td></tr><tr><td>리더강의제 W2_임형묵</td><td>직무교육</td><td class="num">4.8 / 5.0</td></tr><tr><td>리더강의제 W13_이성훈</td><td>기술교육</td><td class="num">4.8 / 5.0</td></tr><tr><td>요소 및 자동화 (기술교육)</td><td>기술교육</td><td class="num">4.8 / 5.0</td></tr><tr><td>리더강의제 W14_정규철</td><td>직무교육</td><td class="num">4.7 / 5.0</td></tr><tr><td>리더강의제 W10_최정환</td><td>기술교육</td><td class="num">4.7 / 5.0</td></tr><tr><td>(바이브코딩 기반) AI 서비스 개발 실무</td><td>AI교육</td><td class="num">4.7 / 5.0</td></tr><tr><td>HUB Leadership</td><td>계층교육</td><td class="num">4.7 / 5.0</td></tr><tr><td>승격자교육</td><td>계층교육</td><td class="num">4.7 / 5.0</td></tr><tr><td>원데이 실습 2 (AI 특화 기초)</td><td>AI교육</td><td class="num">4.6 / 5.0</td></tr><tr><td>핸즈온 멘토링 1 (AI 특화 심화)</td><td>AI교육</td><td class="num">4.6 / 5.0</td></tr><tr><td>핸즈온 멘토링 3 (AI 특화 심화)</td><td>AI교육</td><td class="num">4.6 / 5.0</td></tr><tr><td>원데이 실습 1 (AI 특화 기초)</td><td>AI교육</td><td class="num">4.6 / 5.0</td></tr><tr><td>핸즈온 멘토링 2 (AI 특화 심화)</td><td>AI교육</td><td class="num">4.6 / 5.0</td></tr><tr><td>Leader's Insight_1. 조직관리</td><td>계층교육</td><td class="num">4.6 / 5.0</td></tr><tr><td>리더강의제 W9_이용해</td><td>기술교육</td><td class="num">4.4 / 5.0</td></tr><tr><td>(Python.BI로 완성하는) 데이터 분석 및 보고 자동화</td><td>AI교육</td><td class="num">4.4 / 5.0</td></tr><tr><td>리더강의제 W15_이주일</td><td>기술교육</td><td class="num">4.3 / 5.0</td></tr><tr><td>리더강의제 W6_민정욱</td><td>직무교육</td><td class="num">4.3 / 5.0</td></tr><tr><td>반도체패키징 특강 1차_좌성훈</td><td>기술교육</td><td class="num">4.3 / 5.0</td></tr><tr><td>AI 실무 활용 2 (AI 공통기초)</td><td>AI교육</td><td class="num">4.3 / 5.0</td></tr><tr><td>프롬프트 설계 2 (AI 공통기초)</td><td>AI교육</td><td class="num">4.3 / 5.0</td></tr><tr><td>(Claude 기반) AI 에이전트 업무자동화</td><td>AI교육</td><td class="num">4.3 / 5.0</td></tr><tr><td>AI 실무 활용 1 (AI 공통기초)</td><td>AI교육</td><td class="num">4.3 / 5.0</td></tr><tr><td>프롬프트 설계 1 (AI 공통기초)</td><td>AI교육</td><td class="num">4.3 / 5.0</td></tr><tr><td>리더강의제 W11_김용희</td><td>직무교육</td><td class="num">4.2 / 5.0</td></tr><tr><td>AI 기반 Excel 활용 심화</td><td>AI교육</td><td class="num">4.2 / 5.0</td></tr><tr><td>리더강의제 W5_김태형</td><td>직무교육</td><td class="num">4.1 / 5.0</td></tr><tr><td>리더강의제 W3_김현주</td><td>직무교육</td><td class="num">4.1 / 5.0</td></tr><tr><td>리더강의제 W1_조성준</td><td>직무교육</td><td class="num">4.1 / 5.0</td></tr><tr><td>리더강의제 W4_고광수</td><td>직무교육</td><td class="num">4 / 5.0</td></tr><tr><td>파이썬 기본 (AI 공통 기초)</td><td>AI교육</td><td class="num">4 / 5.0</td></tr><tr><td>FMEA 기본_Pin Point(1Q)</td><td>직무교육</td><td class="num">3.9 / 5.0</td></tr><tr><td>반도체패키징 특강 1차_이혁</td><td>기술교육</td><td class="num">3.5 / 5.0</td></tr><tr><td>Leader's Insight_2. 기업경영분석</td><td>계층교육</td><td class="num">2.7 / 5.0</td></tr>
-        </tbody>
-      </table>
-      <div class="pending-box" style="margin-top:16px;">
-        ✅ <b>완료 51개 과정 중 38개 만족도 입력됨.</b> 나머지 13개 과정은 설문 응답 연결 또는 만족도 직접 입력이 필요합니다.
+  <div class="row r3">
+    <div class="card sec">
+      <h3>과정별 만족도</h3><p class="sub">완료 51건 중 응답 38건</p>
+      <div class="avg"><b>4.4</b><span class="o">/ 5.0</span><span class="t">평균 만족도</span></div>
+      <div class="sat">
+        <div class="hd">과정명</div><div class="hd">분류</div><div class="hd n">점수</div>
+        <div class="gh" style="color:#059669; padding-top:14px">상위 과정</div><div class="c">Super Followership Ⅱ</div><div class="c k">계층교육</div><div class="c n">4.9</div><div class="c">리더강의제 W12_김용석</div><div class="c k">기술교육</div><div class="c n">4.9</div><div class="c">리더강의제 W7_유충곤</div><div class="c k">기술교육</div><div class="c n">4.9</div><div class="c last">리더강의제 W8_이원용</div><div class="c k last">기술교육</div><div class="c n last">4.9</div><div class="gh lo" style="color:#e11d48">하위 과정</div><div class="c">Leader's Insight_2. 기업경영분석</div><div class="c k">계층교육</div><div class="c n">2.7</div><div class="c">반도체패키징 특강 1차_이혁</div><div class="c k">기술교육</div><div class="c n">3.5</div><div class="c last">FMEA 기본_Pin Point(1Q)</div><div class="c k last">직무교육</div><div class="c n last">3.9</div>
       </div>
     </div>
-
-    <div class="section">
-      <div class="section-title">연도별 추이 (2021–2026)</div>
-      <div class="section-sub">예산 · 교육시간 · 교육 인시율</div>
-      <div class="pending-box">
-        ⏳ <b>2021~2025년 데이터 미입력.</b> 허브페이지 [HRD 교육 기획 &gt; 📊 연도별 교육실적 DB]의 2021~2025행을 직접 입력하면, 2026년 실적과 함께 이 영역에 추이 차트가 표시됩니다.<br><br>
-        2026년 예산 실적은 현재 <b>2511.7만원(계획 대비 94.7%, 22개 과정 입력 기준)</b>, 총 교육시간은 <b>264h(48개 과정 입력 기준)</b>이며, 나머지 과정이 입력될수록 자동으로 갱신됩니다.
+    <div class="card sec">
+      <h3>확인이 필요한 과정</h3><p class="sub">실적 미입력 3건 · 12월 예정 3건</p>
+      <div class="chk">
+        <div class="hd">과정명</div><div class="hd st">상태 · 일자</div><div class="hd bd">확인 사항</div>
+        <div class="c">법정의무교육 (1)</div><div class="c st">완료 · 11/11</div><div class="c bd"><span class="tag t-red">수강·시간 미입력</span></div><div class="c">법정의무교육 (2)</div><div class="c st">완료 · 11/18</div><div class="c bd"><span class="tag t-red">수강·시간 미입력</span></div><div class="c">RBA (보안·윤리경영)</div><div class="c st">완료 · 11/26</div><div class="c bd"><span class="tag t-red">수강·시간 미입력</span></div><div class="c">입사자교육_비엔지니어</div><div class="c st">예정 · 12/02</div><div class="c bd"><span class="tag t-blu">예정</span></div><div class="c">입사자교육_Sputter H/W</div><div class="c st">예정 · 12/09</div><div class="c bd"><span class="tag t-blu">예정</span></div><div class="c last">입사자교육_크라이오펌프</div><div class="c st last">예정 · 12/10</div><div class="c bd last"><span class="tag t-blu">예정</span></div>
       </div>
     </div>
   </div>
 
-  <div class="footer">HRDer_Song · 연간교육현황 DB(f476f70b…) 자동 연동 · Netlify 배포</div>
+  <div class="foot">HRDer_Song · 연간교육현황 DB 자동 연동 · Netlify 배포</div>
 </div>
-
 <script>
-  const monthData = [{"m": "1월", "total": 2, "done": 2}, {"m": "2월", "total": 2, "done": 2}, {"m": "3월", "total": 8, "done": 8}, {"m": "4월", "total": 9, "done": 9}, {"m": "5월", "total": 1, "done": 1}, {"m": "6월", "total": 4, "done": 4}, {"m": "7월", "total": 7, "done": 7}, {"m": "8월", "total": 8, "done": 8}, {"m": "9월", "total": 2, "done": 1}, {"m": "10월", "total": 5, "done": 5}, {"m": "11월", "total": 4, "done": 4}, {"m": "12월", "total": 3, "done": 0}];
-  const _unusedMonthData = [
-    {m:"1월",total:2,done:2},
-    {m:"2월",total:2,done:2},
-    {m:"3월",total:8,done:8},
-    {m:"4월",total:9,done:9},
-    {m:"5월",total:1,done:1},
-    {m:"6월",total:4,done:4},
-    {m:"7월",total:7,done:7},
-    {m:"8월",total:5,done:0},
-    {m:"9월",total:3,done:0},
-    {m:"10월",total:1,done:0},
-    {m:"11월",total:3,done:0},
-  ];
-  const maxTotal = Math.max(...monthData.map(d=>d.total));
-  const barsEl = document.getElementById('monthBars');
-  monthData.forEach(d=>{
-    const donePct = (d.done/maxTotal*100).toFixed(1);
-    const restPct = ((d.total-d.done)/maxTotal*100).toFixed(1);
-    const col = document.createElement('div');
-    col.className = 'bar-col';
-    col.innerHTML = `
-      <div class="bar-val">${d.total}</div>
-      <div class="bar-stack" style="height:${(d.total/maxTotal*100)}%">
-        <div class="bar-seg" style="background:var(--c-notyet); height:${(d.total-d.done)/d.total*100 || 0}%"></div>
-        <div class="bar-seg" style="background:var(--c-done); height:${d.total? d.done/d.total*100:0}%"></div>
-      </div>
-      <div class="bar-month">${d.m}</div>
-    `;
-    barsEl.appendChild(col);
-  });
-
-  const statusData = [{"name": "완료", "count": 51, "color": "#2F6FED"}, {"name": "진행", "count": 0, "color": "#16A34A"}, {"name": "미실시", "count": 8, "color": "#D8DCE3"}, {"name": "예정", "count": 3, "color": "#F3B21B"}];
-  const _unusedStatusData = [
-    {name:'완료', count:33, color:'#2F6FED'},
-    {name:'진행', count:5, color:'#16A34A'},
-    {name:'미실시', count:7, color:'#D8DCE3'},
-    {name:'예정', count:7, color:'#F3B21B'},
-  ];
-  const totalStatus = statusData.reduce((a,b)=>a+b.count,0);
-  document.getElementById('donutTotal').textContent = totalStatus;
-
-  const statusList = document.getElementById('statusList');
-  let acc = 0;
-  const stops = [];
-  statusData.forEach(s=>{
-    const start = acc/totalStatus*360;
-    acc += s.count;
-    const end = acc/totalStatus*360;
-    stops.push(`${s.color} ${start}deg ${end}deg`);
-
-    const pct = Math.round(s.count/totalStatus*100);
-    const row = document.createElement('div');
-    row.className='status-row';
-    row.innerHTML = `<div class="left"><span class="dot" style="background:${s.color}"></span>${s.name}</div><div class="right">${s.count}건 <span>(${pct}%)</span></div>`;
-    statusList.appendChild(row);
-  });
-  document.getElementById('statusDonut').style.background = `conic-gradient(${stops.join(', ')})`;
-
-  const areaData = [{"name": "계층교육", "color": "var(--c-layer)", "total": 6, "done": 5, "ongoing": 0, "planned": 0, "notyet": 1, "rate": 83, "mandTotal": 6, "mandFilled": 5, "mandPct": 83.3}, {"name": "AI교육", "color": "var(--c-ai)", "total": 14, "done": 14, "ongoing": 0, "planned": 0, "notyet": 0, "rate": 100, "mandTotal": 0, "mandFilled": 0, "mandPct": null}, {"name": "기술교육", "color": "var(--c-tech)", "total": 18, "done": 12, "ongoing": 0, "planned": 3, "notyet": 3, "rate": 67, "mandTotal": 0, "mandFilled": 0, "mandPct": null}, {"name": "직무교육", "color": "var(--c-job)", "total": 14, "done": 10, "ongoing": 0, "planned": 0, "notyet": 4, "rate": 71, "mandTotal": 1, "mandFilled": 1, "mandPct": 100.0}, {"name": "법정교육", "color": "var(--c-law)", "total": 10, "done": 10, "ongoing": 0, "planned": 0, "notyet": 0, "rate": 100, "mandTotal": 10, "mandFilled": 10, "mandPct": 100.0}];
-  const _unusedAreaData = [
-    {name:'계층교육', color:'var(--c-layer)', total:6, done:4, ongoing:0, planned:2, notyet:0, rate:67, mandTotal:6, mandFilled:1, mandPct:57.7},
-    {name:'AI교육', color:'var(--c-ai)', total:14, done:10, ongoing:4, planned:0, notyet:0, rate:71, mandTotal:0, mandFilled:0, mandPct:null},
-    {name:'기술교육', color:'var(--c-tech)', total:10, done:4, ongoing:0, planned:2, notyet:4, rate:40, mandTotal:0, mandFilled:0, mandPct:null},
-    {name:'직무교육', color:'var(--c-job)', total:13, done:8, ongoing:1, planned:1, notyet:3, rate:62, mandTotal:1, mandFilled:0, mandPct:null},
-    {name:'법정교육', color:'var(--c-law)', total:9, done:7, ongoing:0, planned:2, notyet:0, rate:78, mandTotal:9, mandFilled:0, mandPct:null},
-  ];
-  const areaTable = document.getElementById('areaTable');
-  areaData.forEach(a=>{
-    const tr = document.createElement('tr');
-    let mandCell;
-    if(a.mandTotal === 0){
-      mandCell = `<span class="mand-empty">해당없음</span>`;
-    } else if(a.mandPct !== null){
-      mandCell = `<span class="mand-pct">${a.mandPct}%</span> <span class="mand-empty">(${a.mandFilled}/${a.mandTotal})</span>`;
-    } else {
-      mandCell = `<span class="mand-empty">시행예정 (${a.mandFilled}/${a.mandTotal})</span>`;
-    }
-    tr.innerHTML = `
-      <td><div class="area-name"><span class="dot" style="background:${a.color}"></span>${a.name}</div></td>
-      <td class="num">${a.total}</td>
-      <td>${a.done}</td>
-      <td>${a.ongoing}</td>
-      <td>${a.planned}</td>
-      <td>${a.notyet}</td>
-      <td style="padding-right:20px;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <div class="rate-track"><div class="rate-fill" style="width:${a.rate}%; background:${a.color}"></div></div>
-          <span class="num" style="min-width:34px;">${a.rate}%</span>
-        </div>
-      </td>
-      <td class="mand-cell">${mandCell}</td>
-    `;
-    areaTable.appendChild(tr);
-  });
+Chart.register(ChartDataLabels);
+Chart.defaults.font.family = "'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+Chart.defaults.animation = false;
+Chart.defaults.plugins.legend.display = false;
+Chart.defaults.plugins.tooltip.enabled = false;
+new Chart(document.getElementById('dn'), { type: 'doughnut',
+  data: { datasets: [{ data: [51, 0, 8, 3], backgroundColor: ['#2f6fe8','#16a34a','#d6dae1','#f2b01e'], borderWidth: 0 }] },
+  options: { responsive: false, cutout: '60%', rotation: 0, plugins: { datalabels: { display: false } } } });
+const done = [2, 2, 8, 9, 1, 4, 7, 8, 1, 5, 4, 0], rest = [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3], total = [2, 2, 8, 9, 1, 4, 7, 8, 2, 5, 4, 3];
+new Chart(document.getElementById('mo'), { type: 'bar',
+  data: { labels: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    datasets: [
+      { data: done.map(v=>v||null), backgroundColor: '#2f6fe8', barThickness: 38, borderRadius: 3, stack: 's', datalabels: { display: false } },
+      { data: rest.map(v=>v||null), backgroundColor: '#d6dae1', barThickness: 38, borderRadius: 3, stack: 's', datalabels: { display: false } },
+      { data: total.map(v=>v||null), backgroundColor: 'transparent', barThickness: 38, stack: 'lab', grouped: false,
+        datalabels: { anchor: 'end', align: 'end', offset: 4, color: '#111827', font: { size: 13, weight: 700 } } }
+    ] },
+  options: { maintainAspectRatio: false, layout: { padding: { top: 24 } },
+    scales: { x: { stacked: true, grid: { display: false }, border: { display: false }, ticks: { color: '#4b5563', font: { size: 13, weight: 600 } } },
+      y: { display: false, stacked: true, min: 0, max: 12 } } } });
 </script>
 </body>
 </html>
