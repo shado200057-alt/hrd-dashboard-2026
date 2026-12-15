@@ -2,8 +2,8 @@ name: 교육실적 대시보드 갱신
 
 on:
   schedule:
-    # 매주 월요일 07:17 KST = 일요일 22:17 UTC
-    - cron: '17 22 * * 0'
+    # 매월 1일 09:27 KST = 1일 00:27 UTC
+    - cron: '27 0 1 * *'
   workflow_dispatch:   # 수동 갱신: Actions 탭 → Run workflow
 
 permissions:
